@@ -1,0 +1,101 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SiivousVuoro | Shift Management</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="topbar">
+        <h1>SiivousVuoro</h1>
+        <span>Cleaning Shift Management</span>
+    </header>
+
+    <main class="container">
+
+        <section class="welcome">
+            <div>
+                <h2>Shift Management</h2>
+                <p>Manage your cleaning team and daily shifts.</p>
+            </div>
+            <button id="addShiftBtn">+ Add Shift</button>
+        </section>
+
+
+<section class="form-section" id="shiftFormSection" hidden>
+    <h2 id="formTitle">Add New Shift</h2>
+
+    <form id="shiftForm">
+        <label for="shiftDate">Date</label>
+        <input type="date" id="shiftDate" required>
+
+        <label for="startTime">Start Time</label>
+        <input type="time" id="startTime" required>
+
+        <label for="endTime">End Time</label>
+        <input type="time" id="endTime" required>
+
+        <label for="location">Location</label>
+        <input type="text" id="location" placeholder="Enter location" required>
+
+        <label for="employeeId">Employee</label>
+        <select id="employeeId">
+            <option value="">Unassigned</option>
+        </select>
+
+        <button type="submit">Save Shift</button>
+        <button type="button" id="cancelShiftBtn">Cancel</button>
+    </form>
+</section>
+        <section class="stats">
+
+            <div class="stat-card">
+                <h3>Total Shifts</h3>
+                <p id="totalShifts">0</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>Assigned</h3>
+                <p id="assignedShifts">0</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>Unassigned</h3>
+                <p id="unassignedShifts">0</p>
+            </div>
+        </section>
+
+        <section class="shift-section">
+            <h2>All Shifts</h2>
+            <input
+                type="text"
+                id="searchInput"
+                placeholder="Search by employee or location..."
+                
+            >
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Date</th>
+                        <th>Time</th>
+                        <th>Location</th>
+                        <th>Employee</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody id="shiftTableBody">
+                </tbody>
+            </table>
+        </section>
+
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>
